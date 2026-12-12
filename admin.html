@@ -1,529 +1,759 @@
-<!DOCTYPE html>  <html lang="id">  
-<head>  
-  <meta charset="UTF-8">  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-  <meta name="theme-color" content="#b91c1c">  
-  <title>Admin Panel - Kalkulator Harga Tayang</title>    <style>  
-    * {  
-      box-sizing: border-box;  
-      margin: 0;  
-      padding: 0;  
-    }  
-  
-    body {  
-      min-height: 100vh;  
-      padding: 20px;  
-      display: flex;  
-      align-items: center;  
-      justify-content: center;  
-      font-family: Arial, Helvetica, sans-serif;  
-      background: #fff5f5;  
-      color: #222;  
-    }  
-  
-    .container {  
-      width: 100%;  
-      max-width: 390px;  
-      padding: 28px 24px;  
-      background: #fff;  
-      border: 1px solid #f3dada;  
-      border-radius: 16px;  
-      box-shadow: 0 8px 30px rgba(150, 0, 0, 0.08);  
-    }  
-  
-    .logo {  
-      width: 52px;  
-      height: 52px;  
-      margin: 0 auto 14px;  
-      display: flex;  
-      align-items: center;  
-      justify-content: center;  
-      border-radius: 14px;  
-      background: #b91c1c;  
-      color: #fff;  
-      font-size: 25px;  
-      font-weight: bold;  
-    }  
-  
-    h1 {  
-      text-align: center;  
-      font-size: 23px;  
-      color: #991b1b;  
-      margin-bottom: 8px;  
-    }  
-  
-    .subtitle {  
-      text-align: center;  
-      color: #777;  
-      font-size: 13px;  
-      line-height: 1.5;  
-      margin-bottom: 24px;  
-    }  
-  
-    .tabs {  
-      display: flex;  
-      gap: 5px;  
-      padding: 5px;  
-      margin-bottom: 24px;  
-      border-radius: 10px;  
-      background: #fee2e2;  
-    }  
-  
-    .tab {  
-      flex: 1;  
-      padding: 11px 8px;  
-      border: none;  
-      border-radius: 7px;  
-      background: transparent;  
-      color: #991b1b;  
-      font-size: 14px;  
-      font-weight: bold;  
-      cursor: pointer;  
-    }  
-  
-    .tab.active {  
-      background: #b91c1c;  
-      color: #fff;  
-      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.2);  
-    }  
-  
-    .form-title {  
-      font-size: 18px;  
-      margin-bottom: 6px;  
-    }  
-  
-    .form-description {  
-      color: #777;  
-      font-size: 13px;  
-      margin-bottom: 20px;  
-    }  
-  
-    .form-group {  
-      margin-bottom: 16px;  
-    }  
-  
-    label {  
-      display: block;  
-      margin-bottom: 8px;  
-      font-size: 13px;  
-      font-weight: bold;  
-    }  
-  
-    input {  
-      width: 100%;  
-      padding: 13px 12px;  
-      border: 1px solid #ddd;  
-      border-radius: 9px;  
-      outline: none;  
-      font-size: 14px;  
-      background: #fff;  
-    }  
-  
-    input:focus {  
-      border-color: #dc2626;  
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);  
-    }  
-  
-    .submit-btn {  
-      width: 100%;  
-      padding: 14px;  
-      margin-top: 4px;  
-      border: none;  
-      border-radius: 9px;  
-      background: #b91c1c;  
-      color: #fff;  
-      font-size: 14px;  
-      font-weight: bold;  
-      cursor: pointer;  
-    }  
-  
-    .submit-btn:hover {  
-      background: #991b1b;  
-    }  
-  
-    .submit-btn:disabled {  
-      opacity: .65;  
-      cursor: wait;  
-    }  
-  
-    .message {  
-      display: none;  
-      padding: 12px;  
-      margin-top: 16px;  
-      border-radius: 8px;  
-      background: #fff1f2;  
-      color: #991b1b;  
-      font-size: 13px;  
-      line-height: 1.5;  
-      overflow-wrap: anywhere;  
-    }  
-  
-    .message.success {  
-      background: #dcfce7;  
-      color: #166534;  
-    }  
-  
-    .footer {  
-      margin-top: 24px;  
-      text-align: center;  
-      font-size: 11px;  
-      color: #999;  
-    }  
-  .google-divider {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 24px 0;
-    color: #94a3b8;
-    font-size: 12px;
-}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b91c1c">
+  <title>Admin Panel - Kalkulator Harga Tayang</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-.google-divider::before,
-.google-divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: #e2e8f0;
-}
+    body {
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fff5f5;
+      color: #222;
+    }
 
-.google-login-btn {
-    width: 100%;
-    min-height: 48px;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    border: 1px solid #e2e8f0;
-    border-radius: 11px;
-    background: #ffffff;
-    color: #334155;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.2s, border-color 0.2s;
-}
+    .container {
+      width: 100%;
+      max-width: 390px;
+      padding: 28px 24px;
+      background: #fff;
+      border: 1px solid #f3dada;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(150, 0, 0, 0.08);
+    }
 
-.google-login-btn:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-}
+    .logo {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: #b91c1c;
+      color: #fff;
+      font-size: 25px;
+      font-weight: bold;
+    }
 
-.google-login-btn svg {
-    flex-shrink: 0;
-  }
-    [hidden] {  
-      display: none !important;  
-    }  
-  
-    @media (max-width: 420px) {  
-      .container {  
-        padding: 24px 19px;  
-      }  
-    }  
-  </style>  </head>  <body>  
-  <main class="container">  
-    <div class="logo">A</div>  <h1>Admin Panel</h1>  
-<p class="subtitle">Kalkulator Harga Tayang</p>  
+    h1 {
+      text-align: center;
+      font-size: 23px;
+      color: #991b1b;
+      margin-bottom: 8px;
+    }
 
-<div class="tabs" role="tablist" aria-label="Menu akun">  
-  <button type="button" class="tab active"  
-    id="loginTab" role="tab" aria-selected="true"  
-    aria-controls="loginForm">  
-    Masuk  
-  </button>  
+    .subtitle {
+      text-align: center;
+      color: #777;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
 
-  <button type="button" class="tab"  
-    id="registerTab" role="tab" aria-selected="false"  
-    aria-controls="registerForm">  
-    Mendaftar  
-  </button>  
-</div>  
+    .tabs {
+      display: flex;
+      gap: 5px;
+      padding: 5px;
+      margin-bottom: 24px;
+      border-radius: 10px;
+      background: #fee2e2;
+    }
 
-<form id="loginForm">  
-  <h2 class="form-title">Selamat datang!</h2>  
-  <p class="form-description">Masuk ke akun admin kamu.</p>  
+    .tab {
+      flex: 1;
+      padding: 11px 8px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #991b1b;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-  <div class="form-group">  
-    <label for="loginEmail">Email</label>  
-    <input type="email" id="loginEmail" name="email"  
-      placeholder="Masukkan email" autocomplete="username"  
-      maxlength="254" required>  
-  </div>  
+    .tab.active {
+      background: #b91c1c;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.2);
+    }
 
-  <div class="form-group">  
-    <label for="loginPassword">Password</label>  
-    <input type="password" id="loginPassword" name="password"  
-      placeholder="Masukkan password"  
-      autocomplete="current-password"  
-      maxlength="128" required>  
-  </div>  
+    .form-title {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
 
-  <button type="submit" class="submit-btn" id="loginButton">  
-    Masuk  
-  </button>  
-    <!-- Pemisah -->
-<div class="google-divider">
-    <span>atau masuk dengan</span>
-</div>
+    .form-description {
+      color: #777;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
 
-<!-- Tombol Login Google -->
-<a href="/api/admin/google/start" class="google-login-btn">
-    <svg viewBox="0 0 48 48" width="20" height="20"
-         xmlns="http://www.w3.org/2000/svg">
-        <path fill="#EA4335"
-              d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.01 13.22l7.98 6.19C11.88 13.72 17.49 9.5 24 9.5Z"
-              transform="translate(0 5)"/>
-        <path fill="#4285F4"
-              d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.85 46.98 31.76 46.98 24.55Z"
-              transform="translate(0 -1)"/>
-        <path fill="#FBBC05"
-              d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.53 10.78l8-6.19Z"
-              transform="translate(0 -1)"/>
-        <path fill="#34A853"
-              d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.51 0-12.12-4.22-14.11-10.06l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"
-              transform="translate(0 -5)"/>
-    </svg>
+    .form-group {
+      margin-bottom: 16px;
+    }
 
-    <span>Masuk dengan Google</span>
-</a>
-</form>  
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: bold;
+    }
 
-<form id="registerForm" hidden>  
-  <h2 class="form-title">Buat akun admin</h2>  
-  <p class="form-description">  
-    Daftar menggunakan email dan password kamu.  
-  </p>  
+    input {
+      width: 100%;
+      padding: 13px 12px;
+      border: 1px solid #ddd;
+      border-radius: 9px;
+      outline: none;
+      font-size: 14px;
+      background: #fff;
+    }
 
-  <div class="form-group">  
-    <label for="registerEmail">Email</label>  
-    <input type="email" id="registerEmail" name="email"  
-      placeholder="Masukkan email" autocomplete="email"  
-      maxlength="254" required>  
-  </div>  
+    input:focus {
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+    }
 
-  <div class="form-group">  
-    <label for="registerPassword">Password</label>  
-    <input type="password" id="registerPassword" name="password"  
-      placeholder="Minimal 12 karakter" minlength="12"  
-      maxlength="128" autocomplete="new-password" required>  
-  </div>  
+    .forgot-link-wrap {
+      margin-top: 8px;
+      text-align: right;
+    }
 
-  <div class="form-group">  
-    <label for="confirmPassword">Konfirmasi Password</label>  
-    <input type="password" id="confirmPassword"  
-      name="confirmPassword" placeholder="Ulangi password"  
-      minlength="12" maxlength="128"  
-      autocomplete="new-password" required>  
-  </div>  
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 0;
+    }
 
-  <button type="submit" class="submit-btn" id="registerButton">  
-    Daftar Admin  
-  </button>  
+    .link-btn:hover {
+      color: #991b1b;
+      text-decoration: underline;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 4px;
+      border: none;
+      border-radius: 9px;
+      background: #b91c1c;
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: #991b1b;
+    }
+
+    .submit-btn:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: 1px solid #f3dada;
+      border-radius: 9px;
+      background: #fff5f5;
+      color: #991b1b;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover {
+      background: #fee2e2;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      margin-top: 16px;
+      border-radius: 8px;
+      background: #fff1f2;
+      color: #991b1b;
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .message.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 11px;
+      color: #999;
+    }
+
+    .google-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
+    .google-divider::before,
+    .google-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    .google-login-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      background: #ffffff;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .google-login-btn:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .google-login-btn svg {
+      flex-shrink: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        padding: 24px 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="logo">A</div>
+    <h1>Admin Panel</h1>
+    <p class="subtitle">Kalkulator Harga Tayang</p>
+
+    <div class="tabs" role="tablist" aria-label="Menu akun">
+      <button type="button" class="tab active"
+        id="loginTab" role="tab" aria-selected="true"
+        aria-controls="loginForm">
+        Masuk
+      </button>
+
+      <button type="button" class="tab"
+        id="registerTab" role="tab" aria-selected="false"
+        aria-controls="registerForm">
+        Mendaftar
+      </button>
+    </div>
+
+    <form id="loginForm">
+      <h2 class="form-title">Selamat datang!</h2>
+      <p class="form-description">Masuk ke akun admin kamu.</p>
+
+      <div class="form-group">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" name="email"
+          placeholder="Masukkan email" autocomplete="username"
+          maxlength="254" required>
+      </div>
+
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" name="password"
+          placeholder="Masukkan password"
+          autocomplete="current-password"
+          maxlength="128" required>
+        <div class="forgot-link-wrap">
+          <button type="button" class="link-btn" id="openForgotPasswordBtn">
+            Lupa kata sandi?
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="loginButton">
+        Masuk
+      </button>
+
       <!-- Pemisah -->
-<div class="google-divider">
-    <span>atau daftar dengan</span>
-</div>
-  
-  <!-- Tombol Login Google -->
-<a href="/api/admin/google/start" class="google-login-btn">
-    <svg viewBox="0 0 48 48" width="20" height="20"
-         xmlns="http://www.w3.org/2000/svg">
-        <path fill="#EA4335"
-              d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.01 13.22l7.98 6.19C11.88 13.72 17.49 9.5 24 9.5Z"
-              transform="translate(0 5)"/>
-        <path fill="#4285F4"
-              d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.85 46.98 31.76 46.98 24.55Z"
-              transform="translate(0 -1)"/>
-        <path fill="#FBBC05"
-              d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.53 10.78l8-6.19Z"
-              transform="translate(0 -1)"/>
-        <path fill="#34A853"
-              d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.51 0-12.12-4.22-14.11-10.06l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"
-              transform="translate(0 -5)"/>
-    </svg>
+      <div class="google-divider">
+        <span>atau masuk dengan</span>
+      </div>
 
-    <span>Daftar dengan Google</span>
-</a>
-</form>  
+      <!-- Tombol Login Google -->
+      <a href="/api/admin/google/start" class="google-login-btn">
+        <svg viewBox="0 0 48 48" width="20" height="20"
+             xmlns="http://www.w3.org/2000/svg">
+          <path fill="#EA4335"
+                d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.01 13.22l7.98 6.19C11.88 13.72 17.49 9.5 24 9.5Z"
+                transform="translate(0 5)"/>
+          <path fill="#4285F4"
+                d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.85 46.98 31.76 46.98 24.55Z"
+                transform="translate(0 -1)"/>
+          <path fill="#FBBC05"
+                d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.53 10.78l8-6.19Z"
+                transform="translate(0 -1)"/>
+          <path fill="#34A853"
+                d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.51 0-12.12-4.22-14.11-10.06l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"
+                transform="translate(0 -5)"/>
+        </svg>
 
-<div class="message" id="message"  
-  role="status" aria-live="polite"></div>  
+        <span>Masuk dengan Google</span>
+      </a>
+    </form>
 
-<p class="footer">  
-  &copy; 2026 Kalkulator Harga Tayang  
-</p>
+    <!-- Panel Lupa Kata Sandi -->
+    <div id="forgotPasswordBox" hidden>
+      <form id="requestResetForm">
+        <h2 class="form-title">Lupa kata sandi</h2>
+        <p class="form-description">
+          Masukkan email admin untuk menerima kode atau token reset password.
+        </p>
 
-  </main>    <script>  
-    "use strict";  
-  
-    const loginTab = document.getElementById("loginTab");  
-    const registerTab = document.getElementById("registerTab");  
-    const loginForm = document.getElementById("loginForm");  
-    const registerForm = document.getElementById("registerForm");  
-    const message = document.getElementById("message");  
-    const loginButton = document.getElementById("loginButton");  
-    const registerButton = document.getElementById("registerButton");  
-  
-    function showTab(tab) {  
-      const isLogin = tab === "login";  
-  
-      loginForm.hidden = !isLogin;  
-      registerForm.hidden = isLogin;  
-  
-      loginTab.classList.toggle("active", isLogin);  
-      registerTab.classList.toggle("active", !isLogin);  
-  
-      loginTab.setAttribute("aria-selected", String(isLogin));  
-      registerTab.setAttribute("aria-selected", String(!isLogin));  
-  
-      message.style.display = "none";  
-      message.textContent = "";  
-      message.classList.remove("success");  
-    }  
-  
-    loginTab.addEventListener("click", () => showTab("login"));  
-    registerTab.addEventListener("click", () => showTab("register"));  
-  
-    function showMessage(text, success = false) {  
-      message.textContent = text;  
-      message.style.display = "block";  
-      message.classList.toggle("success", success);  
-    }  
-  
-    async function sendRequest(endpoint, payload) {  
-      const response = await fetch(endpoint, {  
-        method: "POST",  
-        headers: {  
-          "Content-Type": "application/json",  
-          "Accept": "application/json"  
-        },  
-        credentials: "same-origin",  
-        cache: "no-store",  
-        body: JSON.stringify(payload)  
-      });  
-  
-      const data = await response.json().catch(() => ({}));  
-  
-      if (!response.ok || data.success !== true) {  
-        throw new Error(data.message || "Permintaan gagal.");  
-      }  
-  
-      return data;  
-    }  
-  
-    // PENDAFTARAN ADMIN  
-    registerForm.addEventListener("submit", async (event) => {  
-      event.preventDefault();  
-  
-      const email =  
-        document.getElementById("registerEmail").value.trim();  
-  
-      const password =  
-        document.getElementById("registerPassword").value;  
-  
-      const confirmPassword =  
-        document.getElementById("confirmPassword").value;  
-  
-      if (password.length < 12 || password.length > 128) {  
-        showMessage("Password harus terdiri dari 12–128 karakter.");  
-        return;  
-      }  
-  
-      if (password !== confirmPassword) {  
-        showMessage("Konfirmasi password tidak sama.");  
-        return;  
-      }  
-  
-      registerButton.disabled = true;  
-      registerButton.textContent = "Mendaftarkan...";  
-  
-      try {  
-        const data = await sendRequest("/api/admin/register", {  
-          email,  
-          password  
-        });  
-  
-        registerForm.reset();  
-        showTab("login");  
-  
-        document.getElementById("loginEmail").value = email;  
-  
-        showMessage(  
-          data.message || "Pendaftaran berhasil. Silakan masuk.",  
-          true  
-        );  
-      } catch (error) {  
-        showMessage(error.message || "Pendaftaran gagal.");  
-      } finally {  
-        registerButton.disabled = false;  
-        registerButton.textContent = "Daftar Admin";  
-      }  
-    });  
-  
-    // LOGIN ADMIN DAN REDIRECT KE DASHBOARD  
-    loginForm.addEventListener("submit", async (event) => {  
-      event.preventDefault();  
-  
-      const email =  
-        document.getElementById("loginEmail").value.trim();  
-  
-      const password =  
-        document.getElementById("loginPassword").value;  
-  
-      loginButton.disabled = true;  
-      loginButton.textContent = "Memeriksa...";  
-  
-      try {  
-        const data = await sendRequest("/api/admin/login", {  
-          email,  
-          password  
-        });  
-  
-        showMessage(  
-          data.message || "Login berhasil. Mengalihkan...",  
-          true  
-        );  
-  
-        // Cookie sesi dibuat oleh API login.  
-        // Setelah login berhasil, buka dashboard.  
-        window.location.replace("/dashboard.html");  
-  
-      } catch (error) {  
-        showMessage(error.message || "Login gagal.");  
-        loginButton.disabled = false;  
-        loginButton.textContent = "Masuk";  
-      }  
-    });  
-  
-    // Jika sesi admin masih aktif, langsung menuju dashboard.  
-    async function checkExistingSession() {  
-      try {  
-        const response = await fetch("/api/admin/check", {  
-          method: "GET",  
-          credentials: "same-origin",  
-          cache: "no-store",  
-          headers: {  
-            "Accept": "application/json"  
-          }  
-        });  
-  
-        if (!response.ok) return;  
-  
-        const data = await response.json();  
-  
-        if (  
-          data.success === true &&  
-          data.user &&  
-          data.user.role === "admin"  
-        ) {  
-          window.location.replace("/dashboard.html");  
-        }  
-      } catch (error) {  
-        // Jika pemeriksaan sesi gagal, form login tetap tersedia.  
-      }  
-    }  
-  
-    checkExistingSession();  
-  </script>  </body>  
-</html>  
+        <div class="form-group">
+          <label for="resetEmail">Email Admin</label>
+          <input type="email" id="resetEmail" name="email"
+            placeholder="Masukkan email terdaftar" autocomplete="email"
+            maxlength="254" required>
+        </div>
+
+        <button type="submit" class="submit-btn" id="requestResetButton">
+          Kirim Instruksi Reset
+        </button>
+      </form>
+
+      <form id="confirmResetForm" hidden>
+        <h2 class="form-title">Atur password baru</h2>
+        <p class="form-description">
+          Masukkan kode/token reset yang dikirim ke email kamu.
+        </p>
+
+        <div class="form-group">
+          <label for="resetToken">Kode / Token Reset</label>
+          <input type="text" id="resetToken" name="token"
+            placeholder="Masukkan kode atau token reset"
+            maxlength="256" required>
+        </div>
+
+        <div class="form-group">
+          <label for="newPassword">Password Baru</label>
+          <input type="password" id="newPassword" name="newPassword"
+            placeholder="Minimal 12 karakter" minlength="12"
+            maxlength="128" autocomplete="new-password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmNewPassword">Konfirmasi Password Baru</label>
+          <input type="password" id="confirmNewPassword"
+            name="confirmNewPassword" placeholder="Ulangi password baru"
+            minlength="12" maxlength="128"
+            autocomplete="new-password" required>
+        </div>
+
+        <button type="submit" class="submit-btn" id="confirmResetButton">
+          Simpan Password Baru
+        </button>
+      </form>
+
+      <button type="button" class="secondary-btn" id="backToLoginBtn">
+        Kembali ke Masuk
+      </button>
+    </div>
+
+    <form id="registerForm" hidden>
+      <h2 class="form-title">Buat akun admin</h2>
+      <p class="form-description">
+        Daftar menggunakan email dan password kamu.
+      </p>
+
+      <div class="form-group">
+        <label for="registerEmail">Email</label>
+        <input type="email" id="registerEmail" name="email"
+          placeholder="Masukkan email" autocomplete="email"
+          maxlength="254" required>
+      </div>
+
+      <div class="form-group">
+        <label for="registerPassword">Password</label>
+        <input type="password" id="registerPassword" name="password"
+          placeholder="Minimal 12 karakter" minlength="12"
+          maxlength="128" autocomplete="new-password" required>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Konfirmasi Password</label>
+        <input type="password" id="confirmPassword"
+          name="confirmPassword" placeholder="Ulangi password"
+          minlength="12" maxlength="128"
+          autocomplete="new-password" required>
+      </div>
+
+      <button type="submit" class="submit-btn" id="registerButton">
+        Daftar Admin
+      </button>
+
+      <!-- Pemisah -->
+      <div class="google-divider">
+        <span>atau daftar dengan</span>
+      </div>
+
+      <!-- Tombol Login Google -->
+      <a href="/api/admin/google/start" class="google-login-btn">
+        <svg viewBox="0 0 48 48" width="20" height="20"
+             xmlns="http://www.w3.org/2000/svg">
+          <path fill="#EA4335"
+                d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.01 13.22l7.98 6.19C11.88 13.72 17.49 9.5 24 9.5Z"
+                transform="translate(0 5)"/>
+          <path fill="#4285F4"
+                d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.85 46.98 31.76 46.98 24.55Z"
+                transform="translate(0 -1)"/>
+          <path fill="#FBBC05"
+                d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.53 10.78l8-6.19Z"
+                transform="translate(0 -1)"/>
+          <path fill="#34A853"
+                d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.51 0-12.12-4.22-14.11-10.06l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"
+                transform="translate(0 -5)"/>
+        </svg>
+
+        <span>Daftar dengan Google</span>
+      </a>
+    </form>
+
+    <div class="message" id="message"
+      role="status" aria-live="polite"></div>
+
+    <p class="footer">
+      &copy; 2026 Kalkulator Harga Tayang
+    </p>
+  </main>
+
+  <script>
+    "use strict";
+
+    const loginTab = document.getElementById("loginTab");
+    const registerTab = document.getElementById("registerTab");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const forgotPasswordBox = document.getElementById("forgotPasswordBox");
+    const openForgotPasswordBtn = document.getElementById("openForgotPasswordBtn");
+    const backToLoginBtn = document.getElementById("backToLoginBtn");
+    const requestResetForm = document.getElementById("requestResetForm");
+    const confirmResetForm = document.getElementById("confirmResetForm");
+    const requestResetButton = document.getElementById("requestResetButton");
+    const confirmResetButton = document.getElementById("confirmResetButton");
+    const message = document.getElementById("message");
+    const loginButton = document.getElementById("loginButton");
+    const registerButton = document.getElementById("registerButton");
+
+    function clearMessage() {
+      message.style.display = "none";
+      message.textContent = "";
+      message.classList.remove("success");
+    }
+
+    function showMessage(text, success = false) {
+      message.textContent = text;
+      message.style.display = "block";
+      message.classList.toggle("success", success);
+    }
+
+    function showForgotPassword(showTokenForm = false) {
+      loginForm.hidden = true;
+      registerForm.hidden = true;
+      forgotPasswordBox.hidden = false;
+      requestResetForm.hidden = showTokenForm;
+      confirmResetForm.hidden = !showTokenForm;
+
+      loginTab.classList.remove("active");
+      registerTab.classList.remove("active");
+      loginTab.setAttribute("aria-selected", "false");
+      registerTab.setAttribute("aria-selected", "false");
+
+      const currentLoginEmail = document.getElementById("loginEmail").value.trim();
+      const resetEmailInput = document.getElementById("resetEmail");
+      if (currentLoginEmail && !resetEmailInput.value) {
+        resetEmailInput.value = currentLoginEmail;
+      }
+
+      clearMessage();
+    }
+
+    function showTab(tab) {
+      const isLogin = tab === "login";
+
+      forgotPasswordBox.hidden = true;
+      loginForm.hidden = !isLogin;
+      registerForm.hidden = isLogin;
+
+      loginTab.classList.toggle("active", isLogin);
+      registerTab.classList.toggle("active", !isLogin);
+
+      loginTab.setAttribute("aria-selected", String(isLogin));
+      registerTab.setAttribute("aria-selected", String(!isLogin));
+
+      clearMessage();
+    }
+
+    loginTab.addEventListener("click", () => showTab("login"));
+    registerTab.addEventListener("click", () => showTab("register"));
+    openForgotPasswordBtn.addEventListener("click", () => showForgotPassword(false));
+    backToLoginBtn.addEventListener("click", () => showTab("login"));
+
+    async function sendRequest(endpoint, payload) {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        credentials: "same-origin",
+        cache: "no-store",
+        body: JSON.stringify(payload)
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || data.success !== true) {
+        throw new Error(data.message || "Permintaan gagal.");
+      }
+
+      return data;
+    }
+
+    // KIRIM PERMINTAAN RESET PASSWORD
+    requestResetForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById("resetEmail").value.trim();
+
+      requestResetButton.disabled = true;
+      requestResetButton.textContent = "Mengirim...";
+
+      try {
+        const data = await sendRequest("/api/admin/forgot-password", {
+          email
+        });
+
+        requestResetForm.hidden = true;
+        confirmResetForm.hidden = false;
+        document.getElementById("resetToken").focus();
+
+        showMessage(
+          data.message || "Kode atau token reset telah dikirim ke email kamu.",
+          true
+        );
+      } catch (error) {
+        showMessage(error.message || "Gagal mengirim permintaan reset password.");
+      } finally {
+        requestResetButton.disabled = false;
+        requestResetButton.textContent = "Kirim Instruksi Reset";
+      }
+    });
+
+    // KONFIRMASI RESET PASSWORD BARU
+    confirmResetForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById("resetEmail").value.trim();
+      const token = document.getElementById("resetToken").value.trim();
+      const newPassword = document.getElementById("newPassword").value;
+      const confirmNewPassword = document.getElementById("confirmNewPassword").value;
+
+      if (!token) {
+        showMessage("Kode atau token reset wajib diisi.");
+        return;
+      }
+
+      if (newPassword.length < 12 || newPassword.length > 128) {
+        showMessage("Password harus terdiri dari 12–128 karakter.");
+        return;
+      }
+
+      if (newPassword !== confirmNewPassword) {
+        showMessage("Konfirmasi password tidak sama.");
+        return;
+      }
+
+      confirmResetButton.disabled = true;
+      confirmResetButton.textContent = "Menyimpan...";
+
+      try {
+        const data = await sendRequest("/api/admin/reset-password", {
+          email,
+          token,
+          newPassword
+        });
+
+        requestResetForm.reset();
+        confirmResetForm.reset();
+        showTab("login");
+
+        if (email) {
+          document.getElementById("loginEmail").value = email;
+        }
+
+        showMessage(
+          data.message || "Password berhasil diperbarui. Silakan masuk.",
+          true
+        );
+      } catch (error) {
+        showMessage(error.message || "Gagal memperbarui password.");
+      } finally {
+        confirmResetButton.disabled = false;
+        confirmResetButton.textContent = "Simpan Password Baru";
+      }
+    });
+
+    // PENDAFTARAN ADMIN
+    registerForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email =
+        document.getElementById("registerEmail").value.trim();
+
+      const password =
+        document.getElementById("registerPassword").value;
+
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+      if (password.length < 12 || password.length > 128) {
+        showMessage("Password harus terdiri dari 12–128 karakter.");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showMessage("Konfirmasi password tidak sama.");
+        return;
+      }
+
+      registerButton.disabled = true;
+      registerButton.textContent = "Mendaftarkan...";
+
+      try {
+        const data = await sendRequest("/api/admin/register", {
+          email,
+          password
+        });
+
+        registerForm.reset();
+        showTab("login");
+
+        document.getElementById("loginEmail").value = email;
+
+        showMessage(
+          data.message || "Pendaftaran berhasil. Silakan masuk.",
+          true
+        );
+      } catch (error) {
+        showMessage(error.message || "Pendaftaran gagal.");
+      } finally {
+        registerButton.disabled = false;
+        registerButton.textContent = "Daftar Admin";
+      }
+    });
+
+    // LOGIN ADMIN DAN REDIRECT KE DASHBOARD
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email =
+        document.getElementById("loginEmail").value.trim();
+
+      const password =
+        document.getElementById("loginPassword").value;
+
+      loginButton.disabled = true;
+      loginButton.textContent = "Memeriksa...";
+
+      try {
+        const data = await sendRequest("/api/admin/login", {
+          email,
+          password
+        });
+
+        showMessage(
+          data.message || "Login berhasil. Mengalihkan...",
+          true
+        );
+
+        // Cookie sesi dibuat oleh API login.
+        // Setelah login berhasil, buka dashboard.
+        window.location.replace("/dashboard.html");
+
+      } catch (error) {
+        showMessage(error.message || "Login gagal.");
+        loginButton.disabled = false;
+        loginButton.textContent = "Masuk";
+      }
+    });
+
+    // Jika sesi admin masih aktif, langsung menuju dashboard.
+    async function checkExistingSession() {
+      try {
+        const response = await fetch("/api/admin/check", {
+          method: "GET",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: {
+            "Accept": "application/json"
+          }
+        });
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (
+          data.success === true &&
+          data.user &&
+          data.user.role === "admin"
+        ) {
+          window.location.replace("/dashboard.html");
+        }
+      } catch (error) {
+        // Jika pemeriksaan sesi gagal, form login tetap tersedia.
+      }
+    }
+
+    checkExistingSession();
+  </script>
+</body>
+</html>
