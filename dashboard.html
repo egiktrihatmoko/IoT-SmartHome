@@ -567,8 +567,8 @@ h1 {
 
   .sidebar nav {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 5px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
     height: 100%;
   }
 
@@ -577,13 +577,13 @@ h1 {
     flex-direction: column;
     gap: 2px;
     margin: 0;
-    padding: 5px 3px;
+    padding: 5px 2px;
     font-size: 8px;
     border-radius: 9px;
   }
 
   .nav-icon {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .main {
@@ -683,8 +683,7 @@ h1 {
 .stats-note { background:#fffafa; border:1px solid #ffe0e3; border-radius:10px; padding:12px 14px; color:#77717a; font-size:11px; line-height:1.7; margin-top:13px; }
 @media (max-width:760px) { .chart-panel { padding:17px; } .chart-wrap { height:225px; } .chart-toolbar { gap:10px; } .chart-controls { width:100%; } .chart-range { flex:1; } }
 
-
-/* Riwayat Akses File IP */
+/* Riwayat Akses File IP & Pengguna Terdaftar */
 .history-section { margin: 0 0 28px; scroll-margin-top: 20px; }
 .history-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:12px; margin-bottom:16px; }
 .history-toolbar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
@@ -709,7 +708,6 @@ h1 {
 @media (max-width:760px) {
   .history-toolbar .btn { flex:1; }
 }
-
 
 /* Navigasi halaman dashboard dan Pusat Kesehatan Website */
 .page-view { display:none; animation: pageIn .18s ease; }
@@ -745,7 +743,6 @@ h1 {
 .health-detail-note { padding:13px 15px; background:#fafafa; border:1px solid var(--border); border-radius:11px; color:var(--muted); font-size:11px; line-height:1.7; margin-top:14px; }
 .health-actions { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
 @media(max-width:760px) { .health-grid { grid-template-columns:1fr; } .health-hero { padding:18px; } .health-hero-top { flex-direction:column; } .health-detail-head h2 { font-size:18px; } .health-check-row { padding:12px; } }
-
 </style>
 </head>
 
@@ -789,10 +786,16 @@ h1 {
         <span>Akun Admin</span>
       </a>
 
+      <a class="nav-link" href="#pengguna-terdaftar" id="usersNavLink">
+        <span class="nav-icon">♟</span>
+        <span>Pengguna</span>
+      </a>
+
       <a class="nav-link" href="#riwayat-akses" id="historyNavLink">
         <span class="nav-icon">⌘</span>
         <span>Riwayat Akses IP</span>
       </a>
+
       <a class="nav-link" href="#pusat-kesehatan" id="healthNavLink">
         <span class="nav-icon">♥</span>
         <span>Pusat Kesehatan</span>
@@ -835,222 +838,277 @@ h1 {
     </header>
 
     <div class="page-view active" id="page-dashboard">
-    <section class="hero">
-      <div class="hero-content">
-        <div class="hero-tag">✦ PANEL ADMINISTRATOR</div>
-        <h2>Kelola website dengan lebih mudah.</h2>
-        <p>
-          Semua akses utama website kamu bisa dimulai dari satu
-          tempat. Praktis, ringkas, dan nyaman digunakan.
-        </p>
-        <a class="btn" href="index.html">
-          Buka Kalkulator <span>→</span>
-        </a>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-heading">
-        <div>
-          <h2>Ringkasan</h2>
-          <p>Informasi akun dan status panel admin.</p>
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-tag">✦ PANEL ADMINISTRATOR</div>
+          <h2>Kelola website dengan lebih mudah.</h2>
+          <p>
+            Semua akses utama website kamu bisa dimulai dari satu
+            tempat. Praktis, ringkas, dan nyaman digunakan.
+          </p>
+          <a class="btn" href="index.html">
+            Buka Kalkulator <span>→</span>
+          </a>
         </div>
-      </div>
+      </section>
 
-      <div class="cards">
-        <article class="card">
-          <div class="card-top">
-            <div class="card-label">Status Akun</div>
-            <div class="card-icon">♙</div>
-          </div>
-          <div class="card-value">Administrator</div>
-          <div class="card-note">
-            Hak akses akun admin terverifikasi.
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-label">Status Sesi</div>
-            <div class="card-icon">◉</div>
-          </div>
-          <div class="card-value">Aktif</div>
-          <div class="card-note">
-            Sesi login berhasil diperiksa oleh server.
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-label">Aplikasi</div>
-            <div class="card-icon">▤</div>
-          </div>
-          <div class="card-value">Harga Tayang</div>
-          <div class="card-note">
-            Kalkulator siap dibuka melalui tombol akses.
-          </div>
-        </article>
-      </div>
-    </section>
-
-
-    <section class="stats-section">
-      <div class="section-heading">
-        <div>
-          <h2>Statistik Pengunjung</h2>
-          <p>Data kunjungan website yang tersimpan di Upstash Redis.</p>
-        </div>
-      </div>
-      <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:16px">
-        <article class="card">
-          <div class="card-top">
-            <div class="card-label">Total Kunjungan Website</div>
-            <div class="card-icon">👁</div>
-          </div>
-          <div class="stats-total" id="visitorTotal">—</div>
-          <div class="card-note">Total global dari penghitung kunjungan kalkulator.</div>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <div class="card-label">Kunjungan Hari Ini</div>
-            <div class="card-icon">📈</div>
-          </div>
-          <div class="stats-total" id="visitorToday">—</div>
-          <div class="card-note" id="visitorTodayLabel">Hari ini · WIB</div>
-        </article>
-      </div>
-      <div class="chart-panel">
-        <div class="chart-toolbar">
+      <section>
+        <div class="section-heading">
           <div>
-            <h3>Grafik Kunjungan</h3>
-            <p id="chartSubtitle">Jumlah kunjungan per hari.</p>
-          </div>
-          <div class="chart-controls" aria-label="Rentang grafik">
-            <button class="chart-range active" data-range="7" type="button">7 Hari</button>
-            <button class="chart-range" data-range="30" type="button">30 Hari</button>
-            <button class="chart-range" data-range="365" type="button">12 Bulan</button>
+            <h2>Ringkasan</h2>
+            <p>Informasi akun dan status panel admin.</p>
           </div>
         </div>
-        <div class="chart-wrap"><canvas id="visitorChart" role="img" aria-label="Grafik jumlah kunjungan website"></canvas></div>
-        <div class="chart-status" id="chartStatus" aria-live="polite">Memuat data kunjungan...</div>
-        <div class="stats-note">Catatan: data harian mulai terkumpul setelah endpoint kunjungan diperbarui. Total kunjungan lama tetap dipertahankan, tetapi riwayat harian sebelum perubahan tidak bisa dibuat ulang jika sebelumnya belum disimpan.</div>
-      </div>
-    </section>
 
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <div class="card-label">Status Akun</div>
+              <div class="card-icon">♙</div>
+            </div>
+            <div class="card-value">Administrator</div>
+            <div class="card-note">
+              Hak akses akun admin terverifikasi.
+            </div>
+          </article>
 
-    <section class="history-section" id="riwayat-akses">
-      <div class="section-heading">
-        <div>
-          <h2>Riwayat Akses IP (index.html & gabung-foto.html)</h2>
-          <p>Data pencatatan IP pengakses file index.html dan gabung-foto.html dari Redis.</p>
+          <article class="card">
+            <div class="card-top">
+              <div class="card-label">Status Sesi</div>
+              <div class="card-icon">◉</div>
+            </div>
+            <div class="card-value">Aktif</div>
+            <div class="card-note">
+              Sesi login berhasil diperiksa oleh server.
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-label">Aplikasi</div>
+              <div class="card-icon">▤</div>
+            </div>
+            <div class="card-value">Harga Tayang</div>
+            <div class="card-note">
+              Kalkulator siap dibuka melalui tombol akses.
+            </div>
+          </article>
         </div>
-        <button class="btn" id="refreshHistory" type="button">↻ Muat ulang</button>
-      </div>
+      </section>
 
-      <div class="history-stats">
-        <article class="card">
-          <div class="card-top">
-            <div class="card-label">Akses index.html</div>
-            <div class="card-icon">▤</div>
-          </div>
-          <div class="stats-total" id="indexAccessTotal">—</div>
-          <div class="card-note">Total kali file index.html diakses.</div>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <div class="card-label">Akses gabung-foto.html</div>
-            <div class="card-icon">🖼</div>
-          </div>
-          <div class="stats-total" id="gabungAccessTotal">—</div>
-          <div class="card-note">Total kali file gabung-foto.html diakses.</div>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <div class="card-label">IP Unik Tercatat</div>
-            <div class="card-icon">⌘</div>
-          </div>
-          <div class="stats-total" id="letterUniqueIps">—</div>
-          <div class="card-note">Jumlah IP unik pada seluruh riwayat akses.</div>
-        </article>
-      </div>
-
-      <div class="chart-panel">
-        <div class="chart-toolbar">
+      <section class="stats-section">
+        <div class="section-heading">
           <div>
-            <h3>Daftar Akses IP</h3>
-            <p>Halaman diakses, IP Address, lokasi perkiraan, waktu, dan frekuensi.</p>
+            <h2>Statistik Pengunjung</h2>
+            <p>Data kunjungan website yang tersimpan di Upstash Redis.</p>
           </div>
         </div>
-        <div class="history-toolbar">
-          <select class="history-select" id="historyPageFilter" aria-label="Filter berdasarkan halaman">
-            <option value="all">Semua Halaman</option>
-            <option value="index.html">index.html</option>
-            <option value="gabung-foto.html">gabung-foto.html</option>
-          </select>
-          <input class="history-search" id="historySearch" type="search"
-            placeholder="Cari IP, kota, provinsi, atau negara..." autocomplete="off"
-            aria-label="Cari riwayat akses">
-          <button class="btn" id="clearHistorySearch" type="button">Hapus pencarian</button>
+        <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:16px">
+          <article class="card">
+            <div class="card-top">
+              <div class="card-label">Total Kunjungan Website</div>
+              <div class="card-icon">👁</div>
+            </div>
+            <div class="stats-total" id="visitorTotal">—</div>
+            <div class="card-note">Total global dari penghitung kunjungan kalkulator.</div>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <div class="card-label">Kunjungan Hari Ini</div>
+              <div class="card-icon">📈</div>
+            </div>
+            <div class="stats-total" id="visitorToday">—</div>
+            <div class="card-note" id="visitorTodayLabel">Hari ini · WIB</div>
+          </article>
         </div>
-        <div class="history-table-wrap">
-          <table class="history-table">
-            <thead>
-              <tr>
-                <th>Halaman</th>
-                <th>IP Address</th>
-                <th>Lokasi Perkiraan</th>
-                <th>Waktu (WIB)</th>
-                <th>Frekuensi Akses</th>
-              </tr>
-            </thead>
-            <tbody id="letterHistoryBody">
-              <tr><td colspan="5" class="history-empty">Memuat riwayat akses...</td></tr>
-            </tbody>
-          </table>
+        <div class="chart-panel">
+          <div class="chart-toolbar">
+            <div>
+              <h3>Grafik Kunjungan</h3>
+              <p id="chartSubtitle">Jumlah kunjungan per hari.</p>
+            </div>
+            <div class="chart-controls" aria-label="Rentang grafik">
+              <button class="chart-range active" data-range="7" type="button">7 Hari</button>
+              <button class="chart-range" data-range="30" type="button">30 Hari</button>
+              <button class="chart-range" data-range="365" type="button">12 Bulan</button>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="visitorChart" role="img" aria-label="Grafik jumlah kunjungan website"></canvas></div>
+          <div class="chart-status" id="chartStatus" aria-live="polite">Memuat data kunjungan...</div>
+          <div class="stats-note">Catatan: data harian mulai terkumpul setelah endpoint kunjungan diperbarui. Total kunjungan lama tetap dipertahankan, tetapi riwayat harian sebelum perubahan tidak bisa dibuat ulang jika sebelumnya belum disimpan.</div>
         </div>
-        <div class="history-status" id="letterHistoryStatus" aria-live="polite">
-          Memeriksa data riwayat akses IP...
-        </div>
-        <div class="history-note">
-          Lokasi berdasarkan IP hanya perkiraan dan tidak menunjukkan alamat rumah atau GPS yang pasti.
-          Data IP hanya ditampilkan di area admin. Pastikan pengumpulan data ini diberitahukan kepada pengguna
-          dan simpan hanya selama diperlukan.
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="bottom-grid">
-      <div class="panel" id="akun">
-        <h3>Informasi Akun</h3>
-        <p class="panel-desc">
-          Detail akun yang saat ini masuk ke dashboard.
-        </p>
+      <section class="history-section" id="pengguna-terdaftar">
+        <div class="section-heading">
+          <div>
+            <h2>Pengguna Terdaftar</h2>
+            <p>Daftar akun pengguna/admin yang terdaftar di sistem.</p>
+          </div>
+          <button class="btn" id="refreshUsers" type="button">↻ Muat ulang</button>
+        </div>
 
-        <div class="account-mini" style="padding:8px 0 15px;border:0">
-          <div class="avatar" id="mainAvatar">A</div>
-          <div class="account-info">
-            <div class="account-name">Administrator</div>
-            <div class="account-email" id="mainEmail">Memuat...</div>
+        <div class="history-stats">
+          <article class="card">
+            <div class="card-top">
+              <div class="card-label">Total Pengguna Terdaftar</div>
+              <div class="card-icon">♟</div>
+            </div>
+            <div class="stats-total" id="registeredUsersTotal">—</div>
+            <div class="card-note">Jumlah akun terdaftar pada sistem.</div>
+          </article>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-toolbar">
+            <div>
+              <h3>Daftar Akun</h3>
+              <p>Email akun, role, metode masuk, dan tanggal pendaftaran.</p>
+            </div>
+          </div>
+
+          <div class="history-toolbar">
+            <input class="history-search" id="usersSearch" type="search"
+              placeholder="Cari email, role, atau metode login..." autocomplete="off"
+              aria-label="Cari pengguna terdaftar">
+            <button class="btn" id="clearUsersSearch" type="button">Hapus pencarian</button>
+          </div>
+
+          <div class="history-table-wrap">
+            <table class="history-table" style="min-width:600px">
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Metode</th>
+                  <th>Terdaftar</th>
+                </tr>
+              </thead>
+              <tbody id="registeredUsersBody">
+                <tr><td colspan="4" class="history-empty">Menunggu endpoint /api/admin/users untuk menampilkan daftar pengguna.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="history-status" id="registeredUsersStatus" aria-live="polite">
+            Siap memuat daftar pengguna terdaftar.
           </div>
         </div>
+      </section>
 
-        <div class="security-box">
-          <div class="security-title">♢ &nbsp; Sesi Terverifikasi</div>
-          <div class="security-text">
-            Identitas akun diperiksa menggunakan API server.
-            Jangan bagikan akses akun atau kredensial admin
-            kepada orang lain.
+      <section class="history-section" id="riwayat-akses">
+        <div class="section-heading">
+          <div>
+            <h2>Riwayat Akses IP (index.html & gabung-foto.html)</h2>
+            <p>Data pencatatan IP pengakses file index.html dan gabung-foto.html dari Redis.</p>
+          </div>
+          <button class="btn" id="refreshHistory" type="button">↻ Muat ulang</button>
+        </div>
+
+        <div class="history-stats">
+          <article class="card">
+            <div class="card-top">
+              <div class="card-label">Akses index.html</div>
+              <div class="card-icon">▤</div>
+            </div>
+            <div class="stats-total" id="indexAccessTotal">—</div>
+            <div class="card-note">Total kali file index.html diakses.</div>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <div class="card-label">Akses gabung-foto.html</div>
+              <div class="card-icon">🖼</div>
+            </div>
+            <div class="stats-total" id="gabungAccessTotal">—</div>
+            <div class="card-note">Total kali file gabung-foto.html diakses.</div>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <div class="card-label">IP Unik Tercatat</div>
+              <div class="card-icon">⌘</div>
+            </div>
+            <div class="stats-total" id="letterUniqueIps">—</div>
+            <div class="card-note">Jumlah IP unik pada seluruh riwayat akses.</div>
+          </article>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-toolbar">
+            <div>
+              <h3>Daftar Akses IP</h3>
+              <p>Halaman diakses, IP Address, lokasi perkiraan, waktu, dan frekuensi.</p>
+            </div>
+          </div>
+          <div class="history-toolbar">
+            <select class="history-select" id="historyPageFilter" aria-label="Filter berdasarkan halaman">
+              <option value="all">Semua Halaman</option>
+              <option value="index.html">index.html</option>
+              <option value="gabung-foto.html">gabung-foto.html</option>
+            </select>
+            <input class="history-search" id="historySearch" type="search"
+              placeholder="Cari IP, kota, provinsi, atau negara..." autocomplete="off"
+              aria-label="Cari riwayat akses">
+            <button class="btn" id="clearHistorySearch" type="button">Hapus pencarian</button>
+          </div>
+          <div class="history-table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Halaman</th>
+                  <th>IP Address</th>
+                  <th>Lokasi Perkiraan</th>
+                  <th>Waktu (WIB)</th>
+                  <th>Frekuensi Akses</th>
+                </tr>
+              </thead>
+              <tbody id="letterHistoryBody">
+                <tr><td colspan="5" class="history-empty">Memuat riwayat akses...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="history-status" id="letterHistoryStatus" aria-live="polite">
+            Memeriksa data riwayat akses IP...
+          </div>
+          <div class="history-note">
+            Lokasi berdasarkan IP hanya perkiraan dan tidak menunjukkan alamat rumah atau GPS yang pasti.
+            Data IP hanya ditampilkan di area admin. Pastikan pengumpulan data ini diberitahukan kepada pengguna
+            dan simpan hanya selama diperlukan.
           </div>
         </div>
+      </section>
 
-        <div style="margin-top:17px">
-          <button class="btn btn-primary" id="accountLogout"
-            style="width:100%">
-            Keluar dari Dashboard
-          </button>
+      <section class="bottom-grid">
+        <div class="panel" id="akun">
+          <h3>Informasi Akun</h3>
+          <p class="panel-desc">
+            Detail akun yang saat ini masuk ke dashboard.
+          </p>
+
+          <div class="account-mini" style="padding:8px 0 15px;border:0">
+            <div class="avatar" id="mainAvatar">A</div>
+            <div class="account-info">
+              <div class="account-name">Administrator</div>
+              <div class="account-email" id="mainEmail">Memuat...</div>
+            </div>
+          </div>
+
+          <div class="security-box">
+            <div class="security-title">♢ &nbsp; Sesi Terverifikasi</div>
+            <div class="security-text">
+              Identitas akun diperiksa menggunakan API server.
+              Jangan bagikan akses akun atau kredensial admin
+              kepada orang lain.
+            </div>
+          </div>
+
+          <div style="margin-top:17px">
+            <button class="btn btn-primary" id="accountLogout"
+              style="width:100%">
+              Keluar dari Dashboard
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
     </div>
 
     <div class="page-view" id="page-health">
@@ -1347,6 +1405,120 @@ document.querySelectorAll(".chart-range").forEach(button => {
 window.addEventListener("resize", () => { if (visitorStats) drawVisitorChart(currentRange); });
 
 
+// Pengguna Terdaftar (tampilan siap; siap dihubungkan ke /api/admin/users)
+const registeredUsersTotalEl = document.getElementById("registeredUsersTotal");
+const registeredUsersBody = document.getElementById("registeredUsersBody");
+const registeredUsersStatus = document.getElementById("registeredUsersStatus");
+const usersSearchEl = document.getElementById("usersSearch");
+let registeredUsersRows = [];
+
+function formatDateDisplay(value) {
+  if (!value) return "—";
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return String(value);
+  return parsed.toLocaleString("id-ID");
+}
+
+function renderRegisteredUsers() {
+  const query = (usersSearchEl.value || "").trim().toLowerCase();
+  const filtered = registeredUsersRows.filter(user => {
+    const searchable = [user.email, user.role, user.provider, user.createdAt]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+    return searchable.includes(query);
+  });
+
+  registeredUsersBody.replaceChildren();
+
+  if (!filtered.length) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 4;
+    cell.className = "history-empty";
+    cell.textContent = registeredUsersRows.length
+      ? "Tidak ada akun yang cocok dengan pencarian."
+      : "Belum ada data pengguna terdaftar.";
+    row.appendChild(cell);
+    registeredUsersBody.appendChild(row);
+    return;
+  }
+
+  filtered.forEach(user => {
+    const row = document.createElement("tr");
+
+    const emailCell = document.createElement("td");
+    const emailText = document.createElement("div");
+    emailText.className = "history-ip";
+    emailText.textContent = safeCell(user.email);
+    emailCell.appendChild(emailText);
+
+    const roleCell = document.createElement("td");
+    const roleBadge = document.createElement("span");
+    roleBadge.className = "history-badge";
+    roleBadge.textContent = safeCell(user.role, "admin");
+    roleCell.appendChild(roleBadge);
+
+    const providerCell = document.createElement("td");
+    providerCell.textContent = safeCell(user.provider, "email");
+
+    const createdCell = document.createElement("td");
+    createdCell.textContent = formatDateDisplay(user.createdAt);
+
+    row.append(emailCell, roleCell, providerCell, createdCell);
+    registeredUsersBody.appendChild(row);
+  });
+}
+
+async function loadRegisteredUsers() {
+  const refreshBtn = document.getElementById("refreshUsers");
+  refreshBtn.disabled = true;
+  registeredUsersStatus.textContent = "Memuat daftar pengguna terdaftar...";
+
+  try {
+    const response = await fetch("/api/admin/users", {
+      method: "GET",
+      credentials: "same-origin",
+      cache: "no-store",
+      headers: { "Accept": "application/json" }
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (response.status === 401 || response.status === 403) {
+      showLogin();
+      return;
+    }
+
+    if (!response.ok || data.success !== true) {
+      throw new Error(data.message || "Endpoint /api/admin/users belum tersedia.");
+    }
+
+    registeredUsersRows = Array.isArray(data.users) ? data.users : [];
+    registeredUsersTotalEl.textContent = formatNumber(data.total ?? registeredUsersRows.length);
+    renderRegisteredUsers();
+    registeredUsersStatus.textContent =
+      "Data diperbarui: " + new Date().toLocaleString("id-ID") +
+      " · " + registeredUsersRows.length.toLocaleString("id-ID") + " akun dimuat.";
+  } catch (error) {
+    registeredUsersRows = [];
+    registeredUsersTotalEl.textContent = "0";
+    renderRegisteredUsers();
+    registeredUsersStatus.textContent =
+      "Tampilan sudah siap. Endpoint /api/admin/users belum aktif atau belum mengembalikan data.";
+  } finally {
+    refreshBtn.disabled = false;
+  }
+}
+
+document.getElementById("refreshUsers").addEventListener("click", loadRegisteredUsers);
+usersSearchEl.addEventListener("input", renderRegisteredUsers);
+document.getElementById("clearUsersSearch").addEventListener("click", () => {
+  usersSearchEl.value = "";
+  renderRegisteredUsers();
+});
+
+
 // Riwayat Akses IP index.html dan gabung-foto.html
 const indexAccessTotalEl = document.getElementById("indexAccessTotal");
 const gabungAccessTotalEl = document.getElementById("gabungAccessTotal");
@@ -1371,7 +1543,7 @@ function renderLetterHistory() {
       item.page, item.ip, item.city, item.region, item.country, item.location,
       item.timestamp, item.time, item.date
     ].filter(Boolean).join(" ").toLowerCase();
-    
+
     return pageMatch && searchable.includes(query);
   });
 
@@ -1460,8 +1632,7 @@ async function loadLetterHistory() {
     }
 
     letterHistoryRows = Array.isArray(data.records) ? data.records : [];
-    
-    // Hitung total perkategori halaman jika disediakan API, atau dihitung manual dari records
+
     const indexCount = data.totalIndex ?? letterHistoryRows.filter(r => (r.page || "index.html") === "index.html").reduce((acc, curr) => acc + Number(curr.count || 1), 0);
     const gabungCount = data.totalGabung ?? letterHistoryRows.filter(r => r.page === "gabung-foto.html").reduce((acc, curr) => acc + Number(curr.count || 1), 0);
 
@@ -1510,8 +1681,6 @@ document.getElementById("clearHistorySearch").addEventListener("click", () => {
 });
 
 
-
-
 // Navigasi tampilan
 const navLinks = Array.from(document.querySelectorAll(".nav-link"));
 const dashboardPage = document.getElementById("page-dashboard");
@@ -1540,6 +1709,12 @@ document.querySelectorAll('.nav-link[href="dashboard.html"]').forEach(link => {
     activateNav(link);
     showPage("dashboard");
   });
+});
+document.getElementById("usersNavLink").addEventListener("click", event => {
+  event.preventDefault();
+  activateNav(event.currentTarget);
+  showPage("dashboard");
+  setTimeout(() => document.getElementById("pengguna-terdaftar").scrollIntoView({ behavior: "smooth", block: "start" }), 80);
 });
 document.getElementById("historyNavLink").addEventListener("click", event => {
   event.preventDefault();
@@ -1651,7 +1826,13 @@ async function runHealthDetailChecks() {
     page.subtitle + " Diperiksa " + new Date().toLocaleString("id-ID") + ".";
 }
 
-checkSession().then(() => { if (!dashboard.hidden) { loadVisitorStats(); loadLetterHistory(); } });
+checkSession().then(() => {
+  if (!dashboard.hidden) {
+    loadVisitorStats();
+    loadRegisteredUsers();
+    loadLetterHistory();
+  }
+});
 </script>
 
 </body>
